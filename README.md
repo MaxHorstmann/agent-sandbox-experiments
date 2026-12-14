@@ -1,2 +1,2 @@
 # agent-sandbox-experiments
-Experimenting with Kubnernetes Agent Sandbox
+Experimenting with Kubernetes Agent Sandbox
