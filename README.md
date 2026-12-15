@@ -1,5 +1,5 @@
 # agent-sandbox-experiments
-Experimenting with Kubernetes Agent Sandbox
+Experimenting with [Kubernetes Agent Sandbox](https://agent-sandbox.sigs.k8s.io/)
 
 ## Contents
 
