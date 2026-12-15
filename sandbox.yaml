@@ -1,0 +1,31 @@
+# The Agent Sandbox counterpart of diy-sandbox-kind.yaml: one Sandbox object
+# instead of a headless Service + StatefulSet + volumeClaimTemplate.
+#
+#   kubectl apply -f sandbox.yaml
+#   kubectl wait --for=condition=Ready sandbox/my-sandbox --timeout=120s
+#   kubectl get sandbox,pods,svc,pvc
+#   kubectl exec -it my-sandbox -- bash
+
+apiVersion: agents.x-k8s.io/v1beta1
+kind: Sandbox
+metadata:
+  name: my-sandbox
+spec:
+  podTemplate:
+    spec:
+      # Kata Containers isolation (VM per pod). Needs nested virtualization, so not on kind/Docker Desktop.
+      # runtimeClassName: kata-qemu              # upstream Kata Containers
+      # runtimeClassName: kata-vm-isolation-v2   # AKS Pod Sandboxing
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: workspace
+          image: ubuntu:24.04
+          command: ["sleep", "infinity"]
+          resources:
+            requests:
+              cpu: "250m"
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
